@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSM | Frame selector</title>
+<style>
+  body { margin: 0; color: #fffaf7; background: #151416; font: 1rem/1.6 system-ui }
+  main { max-width: 46rem; margin: auto; padding: 7vw 5vw }
+  small { color: #f3b4c6; letter-spacing: .16em }
+  h1 { font-size: clamp(2rem,6vw,4rem); line-height: 1.04 }
+  form { display: grid; grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); gap: 1rem }
+  select,input,button { box-sizing: border-box; display: block; width: 100%; font: inherit;
+    border-radius: .4rem; border: 1px solid #776f76; color: inherit; background: #272529; padding: .6rem }
+  button { cursor: pointer; background: #92314f; border-color: #bf6683 }
+  form button,output { grid-column: 1/-1 }
+  ul { padding: 0 }
+  li { border-top: 1px solid #554b51; padding: 1rem 0; display: flex; align-items: center; gap: .75rem; justify-content: space-between }
+  li button { width: auto; background: transparent }
+</style>
+<main>
+  <small>PSM / PRODUCT STUDY</small>
+  <h1>Build a frame list</h1>
+  <p>Height is fixed at 220 cm. This local example sends no orders.</p>
+  <form>
+    <label>Application<select id="use"><option value="room">Room</option><option value="service">Service</option></select></label>
+    <label>Width (cm)<select id="width"></select></label>
+    <label>Finish<select id="finish"><option value="raw">Raw</option><option value="primed">Primed</option></select></label>
+    <label>Quantity<input type="number" min="1" value="1" required></label>
+    <button>Add to list</button>
+    <output aria-live="polite"></output>
+  </form>
+  <ul></ul>
+</main>
+<script src="rules.js"></script>
+<script>
+  const get = selector => document.querySelector(selector);
+  const cart = new Map();
+  const application = get('#use');
+  application.onchange = () => {
+    get('#width').replaceChildren(...widths[application.value].map(w => new Option(w, w)));
+  };
+  application.onchange();
+  function render() {
+    const list = get('ul');
+    list.replaceChildren();
+    for (const [key, line] of cart) {
+      const row = document.createElement('li');
+      row.textContent = [line.use, line.width + ' × ' + line.height + ' cm', line.finish,
+        'Qty ' + line.quantity].join(' · ');
+      const remove = document.createElement('button');
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove ' + row.textContent);
+      remove.onclick = () => { cart.delete(key); render(); get('form button').focus(); };
+      row.append(remove);
+      list.append(row);
+    }
+    get('output').textContent = 'Configurations: ' + cart.size;
+  }
+  get('form').onsubmit = event => {
+    event.preventDefault();
+    try {
+      add(cart, { use: application.value, width: Number(get('#width').value),
+        finish: get('#finish').value, quantity: get('input').valueAsNumber });
+      render();
+    } catch (error) {
+      get('output').textContent = error.message;
+    }
+  };
+  render();
+</script>
+</html>
