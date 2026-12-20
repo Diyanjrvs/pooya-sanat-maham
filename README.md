@@ -7,6 +7,23 @@
 
 [Live website](https://psm-industries.com/) · [Design walkthrough](https://duoradesign.com/work/pooya-sanat-maham.html) · [Logo project](https://github.com/Diyanjrvs/psm-brand-identity)
 
+## My role · Diyan Manouchehri
+
+<a href="https://github.com/topics/html"><img src="https://raw.githubusercontent.com/github/explore/main/topics/html/html.png" width="32" height="32" alt="html" title="html"></a> &nbsp; <a href="https://github.com/topics/css"><img src="https://raw.githubusercontent.com/github/explore/main/topics/css/css.png" width="32" height="32" alt="css" title="css"></a> &nbsp; <a href="https://github.com/topics/javascript"><img src="https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" width="32" height="32" alt="javascript" title="javascript"></a> &nbsp; <a href="https://github.com/topics/php"><img src="https://raw.githubusercontent.com/github/explore/main/topics/php/php.png" width="32" height="32" alt="php" title="php"></a> &nbsp; <a href="https://github.com/topics/mysql"><img src="https://raw.githubusercontent.com/github/explore/main/topics/mysql/mysql.png" width="32" height="32" alt="mysql" title="mysql"></a> &nbsp; <a href="https://github.com/topics/sql"><img src="https://raw.githubusercontent.com/github/explore/main/topics/sql/sql.png" width="32" height="32" alt="sql" title="sql"></a> &nbsp; <a href="https://github.com/topics/nodejs"><img src="https://raw.githubusercontent.com/github/explore/main/topics/nodejs/nodejs.png" width="32" height="32" alt="nodejs" title="nodejs"></a> &nbsp; <a href="https://github.com/topics/git"><img src="https://raw.githubusercontent.com/github/explore/main/topics/git/git.png" width="32" height="32" alt="git" title="git"></a>
+
+I mapped the steps from choosing a frame to preparing a quote. I defined which widths belong to each application, how finishes and quantities create separate lines, and what the sales team needs to see after checkout.
+
+| Area | My contribution |
+| --- | --- |
+| HTML, CSS & JavaScript | Designed product discovery, specification controls, cart review and the handoff to checkout. Used browser storage to preserve selections. |
+| PHP & MySQL | Worked on customer accounts, quote generation, printable documents, order status and the seller and admin views. PHP accesses the database through PDO. |
+| Operations | Connected price management to the sales flow and distinguished on-hand, reserved and made-to-order quantities. |
+| Testing & release | Used Node.js for the public rule checks. Prepared structured page data, sitemap and cPanel packaging for the website. |
+
+**Try a stock decision** · An order asks for 14 frames. There are 12 in stock and 3 reserved. That leaves 9 available and 5 to manufacture. Compare [PHP](allocation.php) with the [read-only SQL example](availability.sql). Run `php allocation.php` with PHP 8. Both use fictional values and leave the production database untouched.
+
+<p dir="rtl">از انتخاب ابعاد و پوشش تا سبد خرید، صدور پیش‌فاکتور، پیگیری سفارش و پنل فروش روی این پروژه کار کردم. برای بخش تولید هم موجودی آزاد، رزرو و مقدار نیازمند ساخت را از هم جدا کردم.</p>
+
 ## Turning specifications into an order
 
 A contractor might need several sizes of door frame for one building. A single free-text field makes it easy to lose the finish or quantity for one of those sizes.
@@ -28,7 +45,7 @@ Run `node configurator.mjs` with Node.js 20+. The [standalone JavaScript example
 
 ## Follow one order through the code
 
-Open [index.html](index.html) with [rules.js](rules.js) beside it. Both the page and the Node checks use the same rules. The example runs locally and stores the list in memory until the page closes or refreshes.
+Open [index.html](index.html) with [rules.js](rules.js), [order.js](order.js) and [style.css](style.css) beside it. Both the page and the Node checks use the same rules. The example runs locally and stores the list in memory until the page closes or refreshes.
 
 | Buyer action | Expected list |
 | --- | --- |

@@ -1,0 +1,12 @@
+body { margin: 0; color: #fffaf7; background: #151416; font: 1rem/1.6 system-ui }
+main { max-width: 46rem; margin: auto; padding: 7vw 5vw }
+small { color: #f3b4c6; letter-spacing: .16em }
+h1 { font-size: clamp(2rem,6vw,4rem); line-height: 1.04 }
+form { display: grid; grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); gap: 1rem }
+select,input,button { box-sizing: border-box; display: block; width: 100%; font: inherit;
+  border-radius: .4rem; border: 1px solid #776f76; color: inherit; background: #272529; padding: .6rem }
+button { cursor: pointer; background: #92314f; border-color: #bf6683 }
+form button,output { grid-column: 1/-1 }
+ul { padding: 0 }
+li { border-top: 1px solid #554b51; padding: 1rem 0; display: flex; align-items: center; gap: .75rem; justify-content: space-between }
+li button { width: auto; background: transparent }
