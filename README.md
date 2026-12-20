@@ -1,7 +1,7 @@
 # Pooya Sanat Maham
 **Manufacturing website · Product configuration and ordering**
 
-[Project board](https://github.com/users/Diyanjrvs/projects/1) · [Implementation notes](https://github.com/Diyanjrvs/pooya-sanat-maham/issues/1) · [Diyan Manouchehri](https://github.com/Diyanjrvs)
+**[Configure frames ↗](https://diyanjrvs.github.io/duora-studio/#frames)** · [انتخاب چارچوب](https://diyanjrvs.github.io/duora-studio/#frames) · [Project board](https://github.com/users/Diyanjrvs/projects/1) · [Implementation notes](https://github.com/Diyanjrvs/pooya-sanat-maham/issues/1) · [Diyan Manouchehri](https://github.com/Diyanjrvs)
 
 [![Pooya Sanat Maham website](https://raw.githubusercontent.com/Diyanjrvs/Diyanjrvs/main/assets/psm.jpg)](https://psm-industries.com/)
 
