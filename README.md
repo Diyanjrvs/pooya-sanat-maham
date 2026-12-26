@@ -1,4 +1,6 @@
 # Pooya Sanat Maham
+
+[![Example checks](https://github.com/Diyanjrvs/pooya-sanat-maham/actions/workflows/checks.yml/badge.svg)](https://github.com/Diyanjrvs/pooya-sanat-maham/actions/workflows/checks.yml) · [Run locally](#run-locally) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 **Manufacturing website · Product configuration and ordering**
 
 **[Configure frames ↗](https://diyanjrvs.github.io/duora-studio/#frames)** · [انتخاب چارچوب](https://diyanjrvs.github.io/duora-studio/#frames) · [Project board](https://github.com/users/Diyanjrvs/projects/1) · [Implementation notes](https://github.com/Diyanjrvs/pooya-sanat-maham/issues/1) · [Diyan Manouchehri](https://github.com/Diyanjrvs)
@@ -62,3 +64,15 @@ The key combines application, width and finish. Height stays fixed at 220 cm in 
 The test exercises unknown applications, unsupported widths, incorrect finishes, zero, negative and fractional quantities, and integer overflow. Invalid input must leave the previous list intact. The public example stops at reviewing the list. Production stock, customer accounts and prices remain private.
 
 <p dir="rtl">طراحی و توسعه سایت پویا صنعت مهام را با تمرکز بر سفارش چندقلمی انجام دادم. خریدار می‌تواند ابعاد، پوشش و تعداد هر محصول را جداگانه تأیید کند و در پایان همه اقلام را یکجا ببیند.</p>
+
+## Run locally
+
+From a clean checkout, use Node.js 22 and PHP 8.2+. The commands use the standard libraries and sample inputs.
+
+```sh
+node configurator.mjs
+php -l allocation.php
+php allocation.php
+```
+
+**Manual check** · Add the same size and finish twice, then change only the finish. The cart should combine the first two quantities and keep the new finish on its own line.
