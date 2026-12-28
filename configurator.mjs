@@ -15,9 +15,21 @@ assert.throws(() => add(cart, { ...room, quantity: 0 }), RangeError);
 assert.equal(cart.size, 3);
 console.table([...cart.values()]);
 
-const before = [...cart.entries()];
+const before = structuredClone([...cart.entries()]);
 for (const invalid of [{ use: 'garage' }, { finish: 'unknown' }, { quantity: -1 },
   { quantity: 0.5 }, { quantity: Number.MAX_SAFE_INTEGER }]) {
   assert.throws(() => add(cart, { ...room, ...invalid }), RangeError);
   assert.deepEqual([...cart.entries()], before);
+}
+
+// A repeat order must update only the matching width, even with the same finish.
+for (const [use, narrow, wide] of [['room', 90, 95], ['service', 75, 80]]) {
+  const order = new Map();
+  const line = { use, width: narrow, finish: 'raw', quantity: 2 };
+  add(order, line);
+  add(order, { ...line, width: wide, quantity: 4 });
+  add(order, { ...line, quantity: 1 });
+  assert.equal(order.size, 2);
+  assert.deepEqual(order.get(`${use}/${narrow}/raw`), { ...line, height: 220, quantity: 3 });
+  assert.deepEqual(order.get(`${use}/${wide}/raw`), { ...line, width: wide, height: 220, quantity: 4 });
 }
