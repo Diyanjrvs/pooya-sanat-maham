@@ -33,3 +33,19 @@ for (const [use, narrow, wide] of [['room', 90, 95], ['service', 75, 80]]) {
   assert.deepEqual(order.get(`${use}/${narrow}/raw`), { ...line, height: 220, quantity: 3 });
   assert.deepEqual(order.get(`${use}/${wide}/raw`), { ...line, width: wide, height: 220, quantity: 4 });
 }
+
+// The safe integer limit applies to each line, including repeat orders.
+const boundaryCart = new Map();
+const limit = Number.MAX_SAFE_INTEGER;
+const oneMore = { ...room, quantity: 1 };
+add(boundaryCart, { ...room, quantity: limit - 1 });
+add(boundaryCart, oneMore);
+assert.equal(boundaryCart.get('room/90/raw').quantity, limit);
+const atLimit = structuredClone(boundaryCart);
+assert.throws(() => add(boundaryCart, oneMore), RangeError);
+assert.deepEqual(boundaryCart, atLimit);
+
+// An overflow on one line must leave other finishes available.
+add(boundaryCart, { ...oneMore, finish: 'primed' });
+assert.equal(boundaryCart.get('room/90/primed').quantity, 1);
+assert.equal(boundaryCart.get('room/90/raw').quantity, limit);
