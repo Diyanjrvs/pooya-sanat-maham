@@ -13,7 +13,7 @@
 
 <a href="https://github.com/topics/html"><img src="https://raw.githubusercontent.com/github/explore/main/topics/html/html.png" width="32" height="32" alt="html" title="html"></a> &nbsp; <a href="https://github.com/topics/css"><img src="https://raw.githubusercontent.com/github/explore/main/topics/css/css.png" width="32" height="32" alt="css" title="css"></a> &nbsp; <a href="https://github.com/topics/javascript"><img src="https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" width="32" height="32" alt="javascript" title="javascript"></a> &nbsp; <a href="https://github.com/topics/php"><img src="https://raw.githubusercontent.com/github/explore/main/topics/php/php.png" width="32" height="32" alt="php" title="php"></a> &nbsp; <a href="https://github.com/topics/mysql"><img src="https://raw.githubusercontent.com/github/explore/main/topics/mysql/mysql.png" width="32" height="32" alt="mysql" title="mysql"></a> &nbsp; <a href="https://github.com/topics/sql"><img src="https://raw.githubusercontent.com/github/explore/main/topics/sql/sql.png" width="32" height="32" alt="sql" title="sql"></a> &nbsp; <a href="https://github.com/topics/nodejs"><img src="https://raw.githubusercontent.com/github/explore/main/topics/nodejs/nodejs.png" width="32" height="32" alt="nodejs" title="nodejs"></a> &nbsp; <a href="https://github.com/topics/git"><img src="https://raw.githubusercontent.com/github/explore/main/topics/git/git.png" width="32" height="32" alt="git" title="git"></a>
 
-I mapped the steps from choosing a frame to preparing a quote. I defined which widths belong to each application, how finishes and quantities create separate lines, and what the sales team needs to see after checkout.
+I mapped the steps from choosing a frame to preparing a quote. I defined which widths belong to each application, when to merge quantities and when to keep finishes separate, and what the sales team needs to see after checkout.
 
 | Area | My contribution |
 | --- | --- |
@@ -43,7 +43,7 @@ Deep burgundy draws attention to the next action against a dark steel palette. P
 
 ## Try the selection logic
 
-Run `node configurator.mjs` with Node.js 20+. The [standalone JavaScript example](configurator.mjs) tests two sizes, merging identical lines, separating finishes and rejecting an unsupported combination. It contains no production pricing or customer data.
+Run `node configurator.mjs` with Node.js 20+. The [standalone JavaScript example](configurator.mjs) covers both room widths (90 and 95 cm) and both service widths (75 and 80 cm). Adding another raw frame updates only the matching width. It contains no production pricing or customer data.
 
 ## Follow one order through the code
 
@@ -60,6 +60,8 @@ Open [index.html](index.html) with [rules.js](rules.js), [order.js](order.js) an
 The key combines application, width and finish. Height stays fixed at 220 cm in this example. If the catalog adds a choice of thickness, thickness must also become part of the key so two different specifications cannot merge.
 
 ### Validation
+
+The [hosted lab](https://diyanjrvs.github.io/duora-studio/#frames) accepts 1–99,999 per entry. The [JavaScript rules](rules.js) also check the accumulated quantity on each line. The Node test adds one unit to reach `Number.MAX_SAFE_INTEGER`, then verifies that one more unit raises `RangeError` without changing the cart. A different finish can still be added. This limit protects arithmetic precision. Inventory is handled separately.
 
 The test exercises unknown applications, unsupported widths, incorrect finishes, zero, negative and fractional quantities, and integer overflow. Invalid input must leave the previous list intact. The public example stops at reviewing the list. Production stock, customer accounts and prices remain private.
 
